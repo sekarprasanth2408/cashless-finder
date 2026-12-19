@@ -195,7 +195,7 @@ footer a{color:var(--blue)}
  <div class="wrap">
   <p data-t="src">Hospital list: Star Health's network hospital directory for Chennai (457 entries), copied on 19 Dec 2026. Networks change, so confirm with the helpline before admission.</p>
   <p data-t="src2">Map pins are placed by area, not exact building, so distances are approximate. "Directions" opens Google Maps with the hospital's full address for the exact route.</p>
-  <p><a href="https://www.starhealth.in/network-hospitals/" rel="noopener">starhealth.in/network-hospitals</a> · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions">CARTO</a></p>
+  <p><a href="https://www.starhealth.in/network-hospitals/" rel="noopener">starhealth.in/network-hospitals</a> · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
  </div>
 </footer>
 
@@ -223,7 +223,7 @@ let cat='all',origin=store.get('origin',null),rad=store.get('rad',5),sel=null;
 
 // map
 const map=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:false}).setView([13.04,80.22],11);
-const tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(map);
+const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 let errs=0,ok=0;
 tiles.on('tileload',()=>ok++);
 tiles.on('tileerror',()=>{if(++errs>3&&!ok)sketch()});
