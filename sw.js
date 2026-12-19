@@ -1,6 +1,6 @@
 // Keeps the app and its hospital list usable with a weak or no connection.
-const C='chf-v1';
-const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png',
+const C='chf-v2';
+const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','hospitals.json',
  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
